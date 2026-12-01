@@ -1,0 +1,254 @@
+const suits = ["Clubs","Diamonds","Hearts","Spades"];
+
+const values = [
+    "2","3","4","5","6","7","8","9","10","Jack","Queen","King","Ace"];
+
+let deck =[];
+
+for (let i =0; i<suits.length;i++){
+    for (let j =0;j <values.length;j++){
+        deck.push({suit: suits[i],
+        value:values[j]})}
+}
+
+function shuffle(cards) {
+    for ( let i = cards.length -1 ; i>0 ; i-- ){
+    
+        let j =Math.floor(Math.random()*(i+1));
+        [cards[i],cards[j]]=[cards[j],cards[i]];
+    }
+}
+function deal(cards){
+   const hands= [[],[],[],[]];
+   
+    for (let k = 0; k < cards.length ; k++ ){
+        hands[k%4].push(cards[k]);
+    }
+    return hands;
+    
+}
+
+function playComputerTurn(p){
+    currentPlayer = (currentPlayer + 1) % 4;
+    const legal =legalCards(players[p].hand,leadSuit)
+    const computerCard = legal[0];
+    const index = players[p].hand.indexOf(computerCard);
+    players[p].hand.splice(index,1);
+    tableCards[p]=computerCard;
+    cardsPlayed++;
+    if (leadSuit== null){
+        leadSuit = computerCard.suit;
+    }
+    const slot = document.getElementById("slot"+p)
+    const computerImg = document.createElement("img");
+    computerImg.src = "cards/"+ computerCard.suit + "_" +computerCard.value+ ".png";
+    computerImg.className = "card";
+    slot.appendChild(computerImg);
+}
+
+function sortHand(hand){
+    hand.sort((a,b) =>{
+        const suitDiff = suits.indexOf(a.suit) -suits.indexOf(b.suit);
+        if (suitDiff !== 0) {return suitDiff;}
+        else{ return values.indexOf(a.value)-values.indexOf(b.value); 
+           
+        }
+
+    });
+}
+function legalCards(hand,leadSuit){
+    const matching = hand.filter(c => c.suit === leadSuit);
+    if (matching.length == 0) {
+        return hand;
+    }
+    return matching;
+}
+
+function turnManager(){
+    while(cardsPlayed<4){
+        const player = (startingPlayer+ cardsPlayed )%4;
+        if (!players[player].isHuman){
+            playComputerTurn(player);
+        }
+        else{
+            myTurn = true;
+            return;
+        }
+    }
+    let winnerIndex = findWinner();
+    roundsPlayed++;
+    players[winnerIndex].tricksWon++;
+    playerInfo();
+    startingPlayer= winnerIndex;
+    console.log(players.map(p => p.tricksWon));
+    setTimeout(function(){
+    leadSuit = null;
+    cardsPlayed = 0;
+    for(let i=3;i>=0;i--){
+    tableCards[i] =null;
+    const endOfTurn =document.getElementById("slot"+i);
+    endOfTurn.textContent= "";
+        }
+        if (roundsPlayed ===13 ){
+            statusP.textContent ="נגמר המשחקון";
+            for (let i = 0;i<4;i++){
+                players[i].score  +=calculateScore( players[i],totalBids);
+            }
+            for (let i=0;i<4;i++){
+                if (players[i].bid === players[i].tricksWon){
+                    metCount++;
+                }
+            }
+            console.log(players.map(p => p.score));
+            console.log(metCount);
+        }else{
+        turnManager();
+        }
+    },1500);
+  
+    
+}
+
+function findWinner(){
+    let winningSuit = leadSuit;
+    for (const card of tableCards) {
+    if (card !== null && card.suit === trump) {
+        winningSuit = trump;
+    }
+}
+    let winnerIndex = null;
+    for (let i = 0; i < 4; i++) {
+        if (tableCards[i].suit=== winningSuit) {
+                if (winnerIndex === null || values.indexOf(tableCards[i].value) > values.indexOf(tableCards[winnerIndex].value)) {
+            winnerIndex = i;
+            }
+        }
+    }
+    return winnerIndex;
+}
+
+function calculateScore(player,totalBids){
+if (player.bid === player.tricksWon){
+        if (player.bid ===0 && totalBids>13){
+            return 30;
+        }
+        else if (player.bid ===0 && totalBids<13) {
+            return 50;
+        }
+return player.bid*player.bid +10;
+}
+else{
+return Math.abs(player.bid-player.tricksWon)*-10;
+
+}
+
+}
+function playerInfo(){
+for (let i = 0;i<4;i++ ){
+   const playerBid = document.getElementById("bid"+i);
+    playerBid.textContent = "הימור:"+ players[i].bid
+    const playerWins = document.getElementById("won"+i);
+    playerWins.textContent = "לקח: "+ players[i].tricksWon
+}
+}
+
+shuffle (deck);
+const hands = deal(deck);
+const testBid = [4,3,2,2];
+const players = [];
+for (let i = 0; i < 4; i++) {
+    players.push({ 
+        hand: hands[i],
+        tricksWon:0,
+        isHuman: i===0,
+        bid: testBid[i],
+        score: 0
+
+        }
+    );
+}
+
+let totalBids = 0;
+for (const x of players){
+    totalBids+= x.bid
+    }
+const gameType = document.getElementById("game-type");
+const bidsDiff =Math.abs(totalBids-13);
+
+
+if (totalBids > 13) {
+    gameType.textContent = "סוג משחקון: OVER "+bidsDiff;
+} else {
+    gameType.textContent = "סוג משחקון :UNDER " + bidsDiff;
+}
+
+playerInfo();
+console.log(players.map(p => p.bid));
+console.log(players.map(p => p.score));
+console.log(players);
+sortHand(players[0].hand);
+const tableCards= [null,null,null,null];
+let startingPlayer =2;
+const trump = "Hearts";
+let currentPlayer = startingPlayer;
+const handDiv =document.getElementById("hand");
+const slot0 = document.getElementById("slot0");
+let leadSuit = null;
+handDiv.textContent = "";
+let cardsPlayed = 0;
+let roundsPlayed = 0;
+let selectedCard = null;
+let myTurn = false;
+const trumpDisplay = document.getElementById("trump-display");
+trumpDisplay.textContent = "Trump:"+trump;
+let metCount = 0;
+for (const card of players[0].hand){
+    
+    const cardImg = document.createElement("img");
+    
+    cardImg.src = "cards/"+card.suit + "_" +card.value +".png";
+    
+    cardImg.className = "card";
+    
+    cardImg.addEventListener("click",function() {
+        if (myTurn == true){
+            statusP.textContent = "תורך לשחק";
+            if (cardImg.classList.contains("selected")){
+                const legal = legalCards(players[0].hand,leadSuit)
+                if (!legal.includes(card)){
+                    statusP.textContent ="אי אפשר לשים את הקלף הזה";
+                    return;
+                }
+                    statusP.textContent = "";
+                
+                slot0.appendChild(cardImg);
+                const index = players[0].hand.indexOf(card);
+                players[0].hand.splice(index,1);
+                console.log(players[0].hand.length);
+                tableCards[0]= card;
+                cardsPlayed++;
+                if (leadSuit == null){
+                leadSuit = tableCards[0].suit;
+                }
+                myTurn = false;
+                turnManager();
+                }
+            else{
+                if(selectedCard !== null) {
+                    selectedCard.classList.remove("selected");
+                
+                }
+            cardImg.classList.add("selected");
+            selectedCard = cardImg;
+            };
+        
+        };
+       
+    })
+    handDiv.appendChild(cardImg);
+    
+}
+
+const statusP = document.getElementById("game-status");
+statusP.textContent = "תורך לשחק";
+turnManager();

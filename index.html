@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whist Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>♠ Whist Game ♠</h1>
+        <p>ברוכים הבאים למשחק הוויסט</p>
+        <p id="game-type"></p>
+        <p id="trump-display"></p>
+    </header>
+
+    <main class="game-table">
+
+        <div class="player opponent">
+            <h3>שחקן 3</h3>
+            <p> מחשב</p>
+            <p id="bid2"></p>
+            <p id="won2"></p>
+        </div>
+
+        <div class="middle">
+            <div class="player">
+                <h3>שחקן 4</h3>
+                <p>מחשב</p>
+                <p id="bid3"></p>
+                <p id="won3"></p>
+            </div>
+
+            <div class="cards-area" id="table" dir="ltr" >
+                    <div id="slot0"></div>
+                    <div id="slot1"></div>
+                    <div id="slot2"></div>
+                    <div id="slot3"></div>
+            </div>
+
+            <div class="player">
+                <h3>שחקן 2</h3>
+                <p>מחשב</p>
+                <p id="bid1"></p>
+                <p id="won1"></p>
+            </div>
+        </div>
+
+        <div class="player human">
+            <h3>אתה – שחקן 1</h3>
+            <p id="bid0"></p>
+            <p id="won0"></p>
+            <div id="hand">
+                הקלפים שלך יופיעו כאן
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p id="game-status">ממתינים לתחילת המשחק...</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

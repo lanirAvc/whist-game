@@ -1,0 +1,100 @@
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #17251e;
+    color: white;
+    text-align: center;
+}
+
+header {
+    padding: 20px;
+}
+
+h1 {
+    color: #f5d77a;
+}
+
+.game-table {
+    background-color: #176b45;
+    border: 12px solid #583b25;
+    border-radius: 180px;
+    width: 75%;
+    max-width: 850px;
+    min-height: 480px;
+    margin: 20px auto;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.middle {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+}
+
+.player {
+    padding: 12px;
+}
+
+.human {
+    color: #ffe49a;
+}
+
+.cards-area {
+    background-color: #105436;
+    border-radius: 15px;
+    padding: 35px;
+    min-width: 200px;
+    display: grid;
+    grid-template-columns:120px 80px 120px;
+    grid-template-rows:80px 120px 80px;
+    justify-items: center;
+    align-items: center;
+    row-gap: 15px;
+    column-gap: 25px;
+
+}
+
+#slot0{
+        grid-column: 2;
+        grid-row: 3;
+        
+    }
+
+#slot1{
+        grid-column: 1;
+        grid-row: 2;
+        transform: rotate(270deg);
+    }
+    
+#slot2{
+        grid-column: 2;
+        grid-row: 1;
+        transform: rotate(180deg);
+    }
+    
+#slot3{
+        grid-column: 3;
+        grid-row: 2;
+        transform: rotate(90deg);
+    }
+
+.card {
+    width: 80px;
+    height: 120px;
+    margin-left: -20px;
+}
+
+.card.selected {
+    transform: translateY(-20px);
+}
+
+footer {
+    padding: 20px;
+    color: #f5d77a;
+}
