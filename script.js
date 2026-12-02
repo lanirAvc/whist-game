@@ -98,8 +98,12 @@ function turnManager(){
                 }
             }
            if(metCount > 0){
-            for (let i = 0;i<4;i++){
-                players[i].score  +=calculateScore( players[i],totalBids);
+                for (let i = 0;i<4;i++){
+                    players[i].score  +=calculateScore( players[i],totalBids);
+                
+                    if (metCount===1 && players[i].bid === players[i].tricksWon){
+                        players[i].score += 50
+                    }
                 }
             }
             else{
