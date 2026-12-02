@@ -63,6 +63,10 @@ function legalCards(hand,leadSuit){
     }
     return matching;
 }
+function countHighCards(hand){
+    const highCards = hand.filter(c => c.value === "King" ||c.value === "Ace");
+    return highCards.length;
+}
 
 function turnManager(){
     while(cardsPlayed<4){
@@ -260,7 +264,8 @@ for (const card of players[0].hand){
     handDiv.appendChild(cardImg);
     
 }
-
+console.log(players[1].hand);
+console.log(countHighCards(players[1].hand));
 const statusP = document.getElementById("game-status");
 statusP.textContent = "תורך לשחק";
 turnManager();
