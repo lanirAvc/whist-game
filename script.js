@@ -91,14 +91,22 @@ function turnManager(){
         }
         if (roundsPlayed ===13 ){
             statusP.textContent ="נגמר המשחקון";
-            for (let i = 0;i<4;i++){
-                players[i].score  +=calculateScore( players[i],totalBids);
-            }
+            let metCount = 0;
             for (let i=0;i<4;i++){
                 if (players[i].bid === players[i].tricksWon){
                     metCount++;
                 }
             }
+           if(metCount > 0){
+            for (let i = 0;i<4;i++){
+                players[i].score  +=calculateScore( players[i],totalBids);
+                }
+            }
+            else{
+                 statusP.textContent ="המשחקון נפסל כי אף אחד לא עמד בהימור שלו"
+            }
+            console.log(players.map(p => p.score));
+            
             console.log(players.map(p => p.score));
             console.log(metCount);
         }else{
@@ -201,7 +209,7 @@ let selectedCard = null;
 let myTurn = false;
 const trumpDisplay = document.getElementById("trump-display");
 trumpDisplay.textContent = "Trump:"+trump;
-let metCount = 0;
+
 for (const card of players[0].hand){
     
     const cardImg = document.createElement("img");
