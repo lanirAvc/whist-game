@@ -86,17 +86,30 @@ function countBySuit (hand){
     return shape;
 }
 
-function sequencesBySuit(hand){
-    const sequencesBySuitCounter = {Clubs :0, Diamonds: 0, Hearts: 0, Spades: 0};
+function seqBySuit(hand){
+    const seqBySuitCounter = {Clubs :0, Diamonds: 0, Hearts: 0, Spades: 0};
     for (let i =0;i<suits.length;i++){
         for(let k=values.length-1;k>=0;k--){
           if(hand.some(c => (c.suit === suits[i]) && ( c.value === values[k]))){
-           sequencesBySuitCounter[suits[i]] ++;
+           seqBySuitCounter[suits[i]] ++;
           }else{break;}
         }
 
     }
-    return sequencesBySuitCounter;
+    return seqBySuitCounter;
+}
+
+function countGuardedHonors(hand, seqBySuit, countBySuit){
+    let guardedCount = 0
+        for (let i =0;i<suits.length;i++){
+            for(let k=values.length-1;k>=0;k--){
+            const p =values.length - k;
+            if (hand.some(c => (c.suit === suits[i]) && ( c.value === values[k])) && (p > seqBySuit[suits[i]]) &&(countBySuit[suits[i]] >= p)){
+            guardedCount++;}
+            }
+
+        }
+    return guardedCount;
 }
 
 function turnManager(){
@@ -297,7 +310,8 @@ for (const card of players[0].hand){
 }
 const statusP = document.getElementById("game-status");
 statusP.textContent = "תורך לשחק";
-console.log(sequencesBySuit(players[1].hand));
 console.log(players[1].hand);
-console.log(sequencesBySuit(players[1].hand));
+console.log(seqBySuit(players[1].hand));
+console.log(countBySuit(players[1].hand));
+console.log(countGuardedHonors(players[1].hand, seqBySuit(players[1].hand), countBySuit(players[1].hand)));
 turnManager();
