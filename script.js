@@ -67,6 +67,18 @@ function countHighCards(hand){
     const highCards = hand.filter(c => c.value === "King" ||c.value === "Ace");
     return highCards.length;
 }
+function countTopTricks(hand){
+    let topTricksCounter = 0
+    for (let i =0;i<suits.length;i++){
+        for(let k=values.length-1;k>=0;k--){
+          if(hand.some(c => (c.suit === suits[i]) && ( c.value === values[k]))){
+           topTricksCounter ++;
+          }else{break;}
+        }
+
+    }
+    return topTricksCounter;
+}
 
 function turnManager(){
     while(cardsPlayed<4){
