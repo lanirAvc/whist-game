@@ -80,10 +80,24 @@ function countTopTricks(hand){
     return topTricksCounter;
 }
 function countBySuit (hand){
-     const shape = {Clubs :0, Diamonds: 0, Hearts: 0, Spades: 0 };
-      for (const x of hand){
-           shape[x.suit] ++}
-      return shape;}
+    const shape = {Clubs :0, Diamonds: 0, Hearts: 0, Spades: 0 };
+    for (const x of hand){
+        shape[x.suit] ++}
+    return shape;
+}
+
+function sequencesBySuit(hand){
+    const sequencesBySuitCounter = {Clubs :0, Diamonds: 0, Hearts: 0, Spades: 0};
+    for (let i =0;i<suits.length;i++){
+        for(let k=values.length-1;k>=0;k--){
+          if(hand.some(c => (c.suit === suits[i]) && ( c.value === values[k]))){
+           sequencesBySuitCounter[suits[i]] ++;
+          }else{break;}
+        }
+
+    }
+    return sequencesBySuitCounter;
+}
 
 function turnManager(){
     while(cardsPlayed<4){
@@ -283,4 +297,7 @@ for (const card of players[0].hand){
 }
 const statusP = document.getElementById("game-status");
 statusP.textContent = "תורך לשחק";
+console.log(sequencesBySuit(players[1].hand));
+console.log(players[1].hand);
+console.log(sequencesBySuit(players[1].hand));
 turnManager();
