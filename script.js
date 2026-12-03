@@ -79,6 +79,11 @@ function countTopTricks(hand){
     }
     return topTricksCounter;
 }
+function countBySuit (hand){
+     const shape = {Clubs :0, Diamonds: 0, Hearts: 0, Spades: 0 };
+      for (const x of hand){
+           shape[x.suit] ++}
+      return shape;}
 
 function turnManager(){
     while(cardsPlayed<4){
@@ -101,35 +106,35 @@ function turnManager(){
     leadSuit = null;
     cardsPlayed = 0;
     for(let i=3;i>=0;i--){
-    tableCards[i] =null;
-    const endOfTurn =document.getElementById("slot"+i);
-    endOfTurn.textContent= "";
+        tableCards[i] =null;
+        const endOfTurn =document.getElementById("slot"+i);
+        endOfTurn.textContent= "";
         }
-        if (roundsPlayed ===13 ){
-            statusP.textContent ="נגמר המשחקון";
-            let metCount = 0;
-            for (let i=0;i<4;i++){
-                if (players[i].bid === players[i].tricksWon){
-                    metCount++;
-                }
+    if (roundsPlayed ===13 ){
+        statusP.textContent ="נגמר המשחקון";
+        let metCount = 0;
+        for (let i=0;i<4;i++){
+            if (players[i].bid === players[i].tricksWon){
+                metCount++;
             }
-           if(metCount > 0){
-                for (let i = 0;i<4;i++){
-                    players[i].score  +=calculateScore( players[i],totalBids);
+        }
+        if(metCount > 0){
+            for (let i = 0;i<4;i++){
+                players[i].score  +=calculateScore( players[i],totalBids);
                 
-                    if (metCount===1 && players[i].bid === players[i].tricksWon){
-                        players[i].score += 50
-                    }
+                if (metCount===1 && players[i].bid === players[i].tricksWon){
+                    players[i].score += 50
                 }
             }
-            else{
-                 statusP.textContent ="המשחקון נפסל כי אף אחד לא עמד בהימור שלו"
-            }
-            console.log(players.map(p => p.score));
+        }
+        else{
+            statusP.textContent ="המשחקון נפסל כי אף אחד לא עמד בהימור שלו"
+        }
+        console.log(players.map(p => p.score));
             
-            console.log(players.map(p => p.score));
-            console.log(metCount);
-        }else{
+        console.log(players.map(p => p.score));
+        console.log(metCount);
+}else{
         turnManager();
         }
     },1500);
@@ -276,8 +281,6 @@ for (const card of players[0].hand){
     handDiv.appendChild(cardImg);
     
 }
-console.log(players[1].hand);
-console.log(countHighCards(players[1].hand));
 const statusP = document.getElementById("game-status");
 statusP.textContent = "תורך לשחק";
 turnManager();
