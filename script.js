@@ -118,6 +118,19 @@ else{
 return bidSuits.indexOf(a.suit)>bidSuits.indexOf(b.suit)
 }
 }
+function longestSuit(hand){
+   const counts   = countBySuit(hand)
+    let maxCount = -1
+    let bestSuit = null
+for (let i=0;i<suits.length;i++){
+   if (counts[suits[i]]>=maxCount){
+maxCount=counts[suits[i]]
+bestSuit =suits[i]
+}
+
+}
+    return bestSuit;
+}
 
 function turnManager(){
     while(cardsPlayed<4){
