@@ -1,8 +1,7 @@
 const suits = ["Clubs","Diamonds","Hearts","Spades"];
 
-const values = [
-    "2","3","4","5","6","7","8","9","10","Jack","Queen","King","Ace"];
-
+const values = [ "2","3","4","5","6","7","8","9","10","Jack","Queen","King","Ace"];
+const bidSuits = ["Clubs","Diamonds","Hearts","Spades","NoTrump"];
 let deck =[];
 
 for (let i =0; i<suits.length;i++){
@@ -10,6 +9,7 @@ for (let i =0; i<suits.length;i++){
         deck.push({suit: suits[i],
         value:values[j]})}
 }
+
 
 function shuffle(cards) {
     for ( let i = cards.length -1 ; i>0 ; i-- ){
@@ -110,6 +110,13 @@ function countGuardedHonors(hand, seqBySuit, countBySuit){
 
         }
     return guardedCount;
+}
+function isHigher(a,b){
+ if(a.tricks !== b.tricks){
+     return (a.tricks>b.tricks);}
+else{
+return bidSuits.indexOf(a.suit)>bidSuits.indexOf(b.suit)
+}
 }
 
 function turnManager(){
@@ -309,9 +316,5 @@ for (const card of players[0].hand){
     
 }
 const statusP = document.getElementById("game-status");
-statusP.textContent = "תורך לשחק";
-console.log(players[1].hand);
-console.log(seqBySuit(players[1].hand));
-console.log(countBySuit(players[1].hand));
-console.log(countGuardedHonors(players[1].hand, seqBySuit(players[1].hand), countBySuit(players[1].hand)));
+
 turnManager();
