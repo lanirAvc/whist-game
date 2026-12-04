@@ -293,7 +293,10 @@ let myTurn = false;
 let currentMinBid= 5;
 const trumpDisplay = document.getElementById("trump-display");
 trumpDisplay.textContent = "Trump:"+trump;
-
+let currentBid = null
+let whoCalled = null
+let passSeq = [null,null,null,null]
+let firstCaller = Math.floor(Math.random()*4);
 for (const card of players[0].hand){
     
     const cardImg = document.createElement("img");
@@ -341,5 +344,5 @@ for (const card of players[0].hand){
     
 }
 const statusP = document.getElementById("game-status");
-
+console.log(firstCaller);
 turnManager();
