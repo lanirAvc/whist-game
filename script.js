@@ -111,6 +111,11 @@ function countGuardedHonors(hand, seqBySuit, countBySuit){
         }
     return guardedCount;
 }
+function estimateTricks (hand){
+const seqResault = seqBySuit(hand);
+const countResault = countBySuit(hand);
+return (countTopTricks(hand)+countGuardedHonors(hand,seqResault,countResault));}
+
 function isHigher(a,b){
  if(a.tricks !== b.tricks){
      return (a.tricks>b.tricks);}
@@ -131,6 +136,15 @@ bestSuit =suits[i]
 }
     return bestSuit;
 }
+
+ 
+function computerBid (hand,currentBid,minBid){
+const estimate  = estimateTricks(hand);
+const suit = longestSuit(hand);
+const candidate = { tricks: estimate, suit: suit };
+if  (estimate<minBid){return null;}
+if  ((currentBid !== null)&&(!isHigher(candidate,currentBid))){return null;}
+return candidate;}
 
 function turnManager(){
     while(cardsPlayed<4){
@@ -263,9 +277,6 @@ if (totalBids > 13) {
 }
 
 playerInfo();
-console.log(players.map(p => p.bid));
-console.log(players.map(p => p.score));
-console.log(players);
 sortHand(players[0].hand);
 const tableCards= [null,null,null,null];
 let startingPlayer =2;
@@ -279,6 +290,7 @@ let cardsPlayed = 0;
 let roundsPlayed = 0;
 let selectedCard = null;
 let myTurn = false;
+let currentMinBid= 5;
 const trumpDisplay = document.getElementById("trump-display");
 trumpDisplay.textContent = "Trump:"+trump;
 
