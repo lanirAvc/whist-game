@@ -280,7 +280,7 @@ playerInfo();
 sortHand(players[0].hand);
 const tableCards= [null,null,null,null];
 let startingPlayer =2;
-const trump = "Hearts";
+let trump = "Hearts";
 let currentPlayer = startingPlayer;
 const handDiv =document.getElementById("hand");
 const slot0 = document.getElementById("slot0");
@@ -290,7 +290,7 @@ let cardsPlayed = 0;
 let roundsPlayed = 0;
 let selectedCard = null;
 let myTurn = false;
-let currentMinBid= 5;
+let currentMinBid= 1;
 const trumpDisplay = document.getElementById("trump-display");
 trumpDisplay.textContent = "Trump:"+trump;
 let currentBid = null
@@ -312,6 +312,16 @@ passCount ++;}
 else{
 currentBid= bid;
 whoCalled = bidder;}
+}
+
+if (currentBid!==null){
+    if (currentBid.suit === "NoTrump"){
+        trump = null;
+        }
+    else{
+        trump = currentBid.suit;
+    }
+    players[whoCalled].bid = currentBid.tricks;
 }
 
 for (const card of players[0].hand){
@@ -361,4 +371,5 @@ for (const card of players[0].hand){
     
 }
 const statusP = document.getElementById("game-status");
+console.log(trump, players[whoCalled].bid);
 turnManager();
