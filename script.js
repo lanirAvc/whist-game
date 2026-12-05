@@ -297,6 +297,23 @@ let currentBid = null
 let whoCalled = null
 let passSeq = [null,null,null,null]
 let firstCaller = Math.floor(Math.random()*4);
+let turnCount = 0
+let passCount = 0
+
+while (((passCount<4)&&(currentBid === null))||((currentBid !== null)&&(passCount <3))){
+const bidder = (firstCaller+turnCount)%4;
+turnCount++;
+if (passSeq[bidder] !== null){
+continue;}
+const bid = computerBid(players[bidder].hand,currentBid,currentMinBid);
+if (bid === null){
+passSeq[bidder]=true;
+passCount ++;}
+else{
+currentBid= bid;
+whoCalled = bidder;}
+}
+
 for (const card of players[0].hand){
     
     const cardImg = document.createElement("img");
@@ -344,5 +361,4 @@ for (const card of players[0].hand){
     
 }
 const statusP = document.getElementById("game-status");
-console.log(firstCaller);
 turnManager();
