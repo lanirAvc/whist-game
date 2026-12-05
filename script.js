@@ -162,7 +162,6 @@ function turnManager(){
     players[winnerIndex].tricksWon++;
     playerInfo();
     startingPlayer= winnerIndex;
-    console.log(players.map(p => p.tricksWon));
     setTimeout(function(){
     leadSuit = null;
     cardsPlayed = 0;
@@ -191,10 +190,8 @@ function turnManager(){
         else{
             statusP.textContent ="המשחקון נפסל כי אף אחד לא עמד בהימור שלו"
         }
-        console.log(players.map(p => p.score));
+    console.log(players.map(p => p.score));
             
-        console.log(players.map(p => p.score));
-        console.log(metCount);
 }else{
         turnManager();
         }
@@ -324,6 +321,22 @@ if (currentBid!==null){
     players[whoCalled].bid = currentBid.tricks;
 }
 
+let sumSoFar = currentBid.tricks
+for(let k=1;k<4;k++){
+let currentCaller = (whoCalled +(4-k))%4;
+
+let declared = estimateTricks(players[currentCaller].hand);
+if ((k=== 3)&&(sumSoFar+declared === 13)){
+    if (declared >0){
+        declared= declared -1
+    }
+    else{declared = declared +1}
+}
+players[currentCaller].bid = declared;
+sumSoFar +=declared;
+}
+
+
 for (const card of players[0].hand){
     
     const cardImg = document.createElement("img");
@@ -346,7 +359,7 @@ for (const card of players[0].hand){
                 slot0.appendChild(cardImg);
                 const index = players[0].hand.indexOf(card);
                 players[0].hand.splice(index,1);
-                console.log(players[0].hand.length);
+                
                 tableCards[0]= card;
                 cardsPlayed++;
                 if (leadSuit == null){
@@ -371,5 +384,5 @@ for (const card of players[0].hand){
     
 }
 const statusP = document.getElementById("game-status");
-console.log(trump, players[whoCalled].bid);
+
 turnManager();
