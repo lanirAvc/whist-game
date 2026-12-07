@@ -83,6 +83,38 @@ function countGuardedHonors(hand, seqBySuit, countBySuit){
         }
     return guardedCount;
 }
+
+function lowTrumpCounter(hand,trumpSuit){
+    if (trumpSuit === "NoTrump"){
+        return 0;
+    }else{
+        const trumpCount = countBySuit(hand)[trumpSuit];
+        const highTrump = seqBySuit(hand)[trumpSuit];
+        return trumpCount-highTrump;
+    }
+}
+
+function countCut(hand,trumpSuit){
+    if (trumpSuit === "NoTrump"){
+        return 0;
+    }
+    const suitCount =countBySuit(hand);
+    let cutBonus =0;
+    for (let i = 0;i<suits.length;i++){
+        if (trumpSuit=== suits[i]){
+            continue;
+            
+        }
+        if (suitCount[suits[i]] === 0 ){
+            cutBonus += 2
+        }else if(suitCount[suits[i]] === 1){
+            cutBonus += 1
+        }
+    
+    }
+    return cutBonus;
+}
+
 function estimateTricks (hand){
 const seqResault = seqBySuit(hand);
 const countResault = countBySuit(hand);
@@ -248,7 +280,7 @@ const trumpDisplay = document.getElementById("trump-display");
 const statusP = document.getElementById("game-status");
 
 //מצב המשחק
-let startingPlayer =2;
+let startingPlayer =null;
 let trump = "Hearts";
 let leadSuit = null;
 let cardsPlayed = 0;
@@ -256,8 +288,8 @@ let roundsPlayed = 0;
 let selectedCard = null;
 let myTurn = false;
 let currentMinBid= 1;
-let currentBid = null
-let whoCalled = null
+let currentBid = null;
+let whoCalled = null;
 let passSeq = [null,null,null,null]
 let firstCaller = Math.floor(Math.random()*4);
 let turnCount = 0
@@ -295,6 +327,7 @@ currentBid= bid;
 whoCalled = bidder;}
 }
 
+
 if (currentBid!==null){
     if (currentBid.suit === "NoTrump"){
         trump = null;
@@ -303,9 +336,8 @@ if (currentBid!==null){
         trump = currentBid.suit;
     }
     players[whoCalled].bid = currentBid.tricks;
-}
-if (currentBid!== null){
-    let sumSoFar = currentBid.tricks
+    startingPlayer = whoCalled;
+       let sumSoFar = currentBid.tricks
     for(let k=1;k<4;k++){
         let currentCaller = (whoCalled +(4-k))%4;
         let declared = estimateTricks(players[currentCaller].hand);
@@ -319,6 +351,7 @@ if (currentBid!== null){
         sumSoFar +=declared;
     }
 }
+
 let totalBids = 0;
 for (const x of players){
     totalBids+= x.bid
@@ -335,7 +368,6 @@ if (totalBids > 13) {
 
 playerInfo();
 sortHand(players[0].hand);
-
 trumpDisplay.textContent = "Trump:"+trump;
 handDiv.textContent = "";
 
@@ -386,6 +418,15 @@ for (const card of players[0].hand){
     handDiv.appendChild(cardImg);
     
 }
+const testHand = [];
+for (let i = 0; i < 6; i++) { testHand.push({suit: "Spades", value: "2"}); }
+for (let i = 0; i < 5; i++) { testHand.push({suit: "Clubs", value: "2"}); }
+testHand.push({suit: "Diamonds", value: "2"});
+testHand.push({suit: "Hearts", value: "2"});
 
+console.log("Spades:", countCut(testHand, "Spades"));
+console.log("Clubs:", countCut(testHand, "Clubs"));
+console.log("Hearts:", countCut(testHand, "Hearts"));
+console.log("NoTrump:", countCut(testHand, "NoTrump"));
 
 turnManager();
