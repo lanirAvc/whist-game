@@ -133,6 +133,11 @@ bestSuit =suits[i]
     return bestSuit;
 }
 
+function estimateWithTrump(hand,trumpSuit){
+    const minBonusTricks = Math.min(countCut(hand,trumpSuit),lowTrumpCounter(hand,trumpSuit));
+    return minBonusTricks+estimateTricks(hand);
+}
+
 function computerBid (hand,currentBid,minBid){
 const estimate  = estimateTricks(hand);
 const suit = longestSuit(hand);
@@ -424,9 +429,9 @@ for (let i = 0; i < 5; i++) { testHand.push({suit: "Clubs", value: "2"}); }
 testHand.push({suit: "Diamonds", value: "2"});
 testHand.push({suit: "Hearts", value: "2"});
 
-console.log("Spades:", countCut(testHand, "Spades"));
-console.log("Clubs:", countCut(testHand, "Clubs"));
-console.log("Hearts:", countCut(testHand, "Hearts"));
-console.log("NoTrump:", countCut(testHand, "NoTrump"));
+console.log("Spades:", estimateWithTrump(testHand, "Spades"));
+console.log("Clubs:", estimateWithTrump(testHand, "Clubs"));
+console.log("Hearts:", estimateWithTrump(testHand, "Hearts"));
+console.log("NoTrump:",estimateWithTrump(testHand, "NoTrump"));
 
 turnManager();
