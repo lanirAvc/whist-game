@@ -138,6 +138,25 @@ function estimateWithTrump(hand,trumpSuit){
     return minBonusTricks+estimateTricks(hand);
 }
 
+function bestBid (hand){
+    let bestSuit = null
+    let bestEstimate =-1
+    for (let i = 0;i<suits.length;i++){
+        let estBet =estimateWithTrump(hand, suits[i])
+        if (estBet >=bestEstimate){
+            bestEstimate=estBet;
+            bestSuit=suits[i];
+        }
+    }
+    const estNoTrump =estimateWithTrump(hand, "NoTrump");
+    if (estNoTrump>bestEstimate){
+        bestEstimate = estNoTrump;
+        bestSuit = "NoTrump"
+    }
+    return {tricks:bestEstimate,suit:bestSuit};
+}
+
+
 function computerBid (hand,currentBid,minBid){
 const estimate  = estimateTricks(hand);
 const suit = longestSuit(hand);
@@ -428,10 +447,11 @@ for (let i = 0; i < 6; i++) { testHand.push({suit: "Spades", value: "2"}); }
 for (let i = 0; i < 5; i++) { testHand.push({suit: "Clubs", value: "2"}); }
 testHand.push({suit: "Diamonds", value: "2"});
 testHand.push({suit: "Hearts", value: "2"});
-
 console.log("Spades:", estimateWithTrump(testHand, "Spades"));
 console.log("Clubs:", estimateWithTrump(testHand, "Clubs"));
 console.log("Hearts:", estimateWithTrump(testHand, "Hearts"));
+console.log("diamonds:", estimateWithTrump(testHand, "Diamonds"));
 console.log("NoTrump:",estimateWithTrump(testHand, "NoTrump"));
-
+console.log("bestBid:", bestBid(testHand));
+console.log(bestBid(players[0].hand))
 turnManager();
