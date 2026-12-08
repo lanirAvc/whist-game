@@ -156,14 +156,26 @@ function bestBid (hand){
     return {tricks:bestEstimate,suit:bestSuit};
 }
 
+function topTricksWithTrump(hand,trumpSuit){
+let topTricks = 0
+const tricksCounter = seqBySuit(hand)
+if (trumpSuit === "NoTrump"){return countTopTricks(hand);}
+else{
+for (let i = 0; i<suits.length;i++){
+if (trumpSuit === suits[i]){
+topTricks +=tricksCounter[suits[i]]
+}
+else{ topTricks += Math.min(tricksCounter[suits[i]],2);
+}
+}
+return topTricks;}
+}
 
 function computerBid (hand,currentBid,minBid){
-const estimate  = estimateTricks(hand);
-const suit = longestSuit(hand);
-const candidate = { tricks: estimate, suit: suit };
-if  (estimate<minBid){return null;}
-if  ((currentBid !== null)&&(!isHigher(candidate,currentBid))){return null;}
-return candidate;}
+const betResault = bestBid(hand);
+if  (betResault.tricks<minBid){return null;}
+if  ((currentBid !== null)&&(!isHigher(betResault,currentBid))){return null;}
+return betResault;}
 
 function isHigher(a,b){
  if(a.tricks !== b.tricks){
@@ -364,7 +376,7 @@ if (currentBid!==null){
        let sumSoFar = currentBid.tricks
     for(let k=1;k<4;k++){
         let currentCaller = (whoCalled +(4-k))%4;
-        let declared = estimateTricks(players[currentCaller].hand);
+        let declared = estimateWithTrump(players[currentCaller].hand,currentBid.suit);
         if ((k=== 3)&&(sumSoFar+declared === 13)){
             if (declared >0){
             declared= declared -1
@@ -440,18 +452,7 @@ for (const card of players[0].hand){
        
     })
     handDiv.appendChild(cardImg);
-    
+
 }
-const testHand = [];
-for (let i = 0; i < 6; i++) { testHand.push({suit: "Spades", value: "2"}); }
-for (let i = 0; i < 5; i++) { testHand.push({suit: "Clubs", value: "2"}); }
-testHand.push({suit: "Diamonds", value: "2"});
-testHand.push({suit: "Hearts", value: "2"});
-console.log("Spades:", estimateWithTrump(testHand, "Spades"));
-console.log("Clubs:", estimateWithTrump(testHand, "Clubs"));
-console.log("Hearts:", estimateWithTrump(testHand, "Hearts"));
-console.log("diamonds:", estimateWithTrump(testHand, "Diamonds"));
-console.log("NoTrump:",estimateWithTrump(testHand, "NoTrump"));
-console.log("bestBid:", bestBid(testHand));
 console.log(bestBid(players[0].hand))
 turnManager();
