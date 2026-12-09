@@ -347,8 +347,30 @@ function finishAuction(){
 
     playerInfo();
     trumpDisplay.textContent = "Trump:"+trump;
-    
+}
+function isAuctionOver(){
+return (((passCount>=4)&&(currentBid === null))||((currentBid !== null)&&(passCount >=3)));
+}
+function auctionStep (){
+if (isAuctionOver ()){
+finishAuction()
+return;
+}else{
+const bidder = (firstCaller+turnCount)%4;
+turnCount++;
+if (passSeq[bidder] === null){
+const bid = computerBid(players[bidder].hand,currentBid,currentMinBid);
 
+if (bid === null){
+passSeq[bidder]=true;
+passCount ++;
+}
+else{
+currentBid= bid;
+whoCalled = bidder;}
+}auctionStep();
+}
+return;
 }
 
 //אלמנטים מהHTML//
@@ -440,19 +462,6 @@ for (const card of players[0].hand){
 
 }
 
-while (((passCount<4)&&(currentBid === null))||((currentBid !== null)&&(passCount <3))){
-const bidder = (firstCaller+turnCount)%4;
-turnCount++;
-if (passSeq[bidder] !== null){
-continue;}
-const bid = computerBid(players[bidder].hand,currentBid,currentMinBid);
-if (bid === null){
-passSeq[bidder]=true;
-passCount ++;}
-else{
-currentBid= bid;
-whoCalled = bidder;}
-}
-finishAuction();
+auctionStep();
 
 turnManager();
