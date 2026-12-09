@@ -134,8 +134,10 @@ bestSuit =suits[i]
 }
 
 function estimateWithTrump(hand,trumpSuit){
+    const seqResault = seqBySuit(hand);
+    const countResault = countBySuit(hand);
     const minBonusTricks = Math.min(countCut(hand,trumpSuit),lowTrumpCounter(hand,trumpSuit));
-    return minBonusTricks+estimateTricks(hand);
+    return minBonusTricks+Math.round(countGuardedHonors(hand, seqResault, countResault )/2)+topTricksWithTrump(hand,trumpSuit);
 }
 
 function bestBid (hand){
