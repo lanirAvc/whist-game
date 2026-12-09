@@ -310,6 +310,47 @@ for (let i = 0;i<4;i++ ){
 }
 }
 
+function finishAuction(){
+    if (currentBid!==null){
+        if (currentBid.suit === "NoTrump"){
+            trump = null;
+        }
+        else{
+            trump = currentBid.suit;
+        }
+        players[whoCalled].bid = currentBid.tricks;
+        startingPlayer = whoCalled;
+        let sumSoFar = currentBid.tricks;
+        for(let k=1;k<4;k++){
+            let currentCaller = (whoCalled +(4-k))%4;
+            let declared = estimateWithTrump(players[currentCaller].hand,currentBid.suit);
+            if ((k=== 3)&&(sumSoFar+declared === 13)){
+                if (declared >0){
+                declared= declared -1
+                }
+                else{declared = declared +1}
+            }
+            players[currentCaller].bid = declared;
+            sumSoFar +=declared;
+        }
+    }
+    for (const x of players){
+    totalBids+= x.bid
+    }
+
+    const bidsDiff =Math.abs(totalBids-13);
+    if (totalBids > 13) {
+        gameType.textContent = "סוג משחקון: OVER "+bidsDiff;
+    } else {
+        gameType.textContent = "סוג משחקון :UNDER " + bidsDiff;
+    }
+
+    playerInfo();
+    trumpDisplay.textContent = "Trump:"+trump;
+    
+
+}
+
 //אלמנטים מהHTML//
 const gameType = document.getElementById("game-type");
 const handDiv =document.getElementById("hand");
@@ -333,6 +374,7 @@ let firstCaller = Math.floor(Math.random()*4);
 let turnCount = 0
 let passCount = 0
 const tableCards= [null,null,null,null];
+let totalBids = 0;
 //הרצת המשחק
 
 shuffle (deck);
@@ -349,67 +391,8 @@ for (let i = 0; i < 4; i++) {
         }
     );
 }
-
-
-while (((passCount<4)&&(currentBid === null))||((currentBid !== null)&&(passCount <3))){
-const bidder = (firstCaller+turnCount)%4;
-turnCount++;
-if (passSeq[bidder] !== null){
-continue;}
-const bid = computerBid(players[bidder].hand,currentBid,currentMinBid);
-if (bid === null){
-passSeq[bidder]=true;
-passCount ++;}
-else{
-currentBid= bid;
-whoCalled = bidder;}
-}
-
-
-if (currentBid!==null){
-    if (currentBid.suit === "NoTrump"){
-        trump = null;
-        }
-    else{
-        trump = currentBid.suit;
-    }
-    players[whoCalled].bid = currentBid.tricks;
-    startingPlayer = whoCalled;
-       let sumSoFar = currentBid.tricks
-    for(let k=1;k<4;k++){
-        let currentCaller = (whoCalled +(4-k))%4;
-        let declared = estimateWithTrump(players[currentCaller].hand,currentBid.suit);
-        if ((k=== 3)&&(sumSoFar+declared === 13)){
-            if (declared >0){
-            declared= declared -1
-            }
-            else{declared = declared +1}
-        }
-        players[currentCaller].bid = declared;
-        sumSoFar +=declared;
-    }
-}
-
-let totalBids = 0;
-for (const x of players){
-    totalBids+= x.bid
-    }
-
-const bidsDiff =Math.abs(totalBids-13);
-
-
-if (totalBids > 13) {
-    gameType.textContent = "סוג משחקון: OVER "+bidsDiff;
-} else {
-    gameType.textContent = "סוג משחקון :UNDER " + bidsDiff;
-}
-
-playerInfo();
-sortHand(players[0].hand);
-trumpDisplay.textContent = "Trump:"+trump;
 handDiv.textContent = "";
-
-
+sortHand(players[0].hand);
 for (const card of players[0].hand){
     
     const cardImg = document.createElement("img");
@@ -456,5 +439,20 @@ for (const card of players[0].hand){
     handDiv.appendChild(cardImg);
 
 }
-console.log(bestBid(players[0].hand))
+
+while (((passCount<4)&&(currentBid === null))||((currentBid !== null)&&(passCount <3))){
+const bidder = (firstCaller+turnCount)%4;
+turnCount++;
+if (passSeq[bidder] !== null){
+continue;}
+const bid = computerBid(players[bidder].hand,currentBid,currentMinBid);
+if (bid === null){
+passSeq[bidder]=true;
+passCount ++;}
+else{
+currentBid= bid;
+whoCalled = bidder;}
+}
+finishAuction();
+
 turnManager();
