@@ -355,25 +355,30 @@ return (((passCount>=4)&&(currentBid === null))||((currentBid !== null)&&(passCo
 }
 
 function auctionStep (){
-if (isAuctionOver ()){
-finishAuction()
-return;
-}else{
-const bidder = (firstCaller+turnCount)%4;
-turnCount++;
-if (passSeq[bidder] === null){
-const bid = computerBid(players[bidder].hand,currentBid,currentMinBid);
+    if (isAuctionOver ()){
+        finishAuction()
+        return;
+    }
+    else{
+        const bidder = (firstCaller+turnCount)%4;
+        turnCount++;
+        if (passSeq[bidder] === null){
+            if (players[bidder].isHuman){
+                bidBoard.style.display = "block"
+            return;}
+                const bid = computerBid(players[bidder].hand,currentBid,currentMinBid);
 
-if (bid === null){
-passSeq[bidder]=true;
-passCount ++;
-}
-else{
-currentBid= bid;
-whoCalled = bidder;}
-}auctionStep();
-}
-return;
+                if (bid === null){
+                    passSeq[bidder]=true;
+                    passCount ++;
+                }
+                else{
+                    currentBid= bid;
+                    whoCalled = bidder;}
+            }   
+    }
+    auctionStep();
+    return;
 }
 
 //אלמנטים מהHTML//
@@ -382,7 +387,8 @@ const handDiv =document.getElementById("hand");
 const slot0 = document.getElementById("slot0");
 const trumpDisplay = document.getElementById("trump-display");
 const statusP = document.getElementById("game-status");
-
+const bidBoard = document.getElementById ("bid-panel");
+const passButton = document.getElementById ("pass-btn");
 //מצב המשחק
 let startingPlayer =null;
 let trump = "Hearts";
@@ -464,6 +470,10 @@ for (const card of players[0].hand){
     handDiv.appendChild(cardImg);
 
 }
-
+passButton.addEventListener("click",function(){
+    passSeq[0] = true;
+    passCount ++
+    bidBoard.style.display = "none"
+    auctionStep();
+});
 auctionStep();
-
