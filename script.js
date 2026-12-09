@@ -347,10 +347,13 @@ function finishAuction(){
 
     playerInfo();
     trumpDisplay.textContent = "Trump:"+trump;
+    turnManager();
 }
+
 function isAuctionOver(){
 return (((passCount>=4)&&(currentBid === null))||((currentBid !== null)&&(passCount >=3)));
 }
+
 function auctionStep (){
 if (isAuctionOver ()){
 finishAuction()
@@ -464,4 +467,3 @@ for (const card of players[0].hand){
 
 auctionStep();
 
-turnManager();
